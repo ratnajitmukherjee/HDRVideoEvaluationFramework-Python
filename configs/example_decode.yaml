@@ -1,0 +1,30 @@
+# hdr-decode configuration
+# CLI flags override any value set here.
+# Usage: hdr-decode --config configs/example_decode.yaml [--method hlg]
+
+# Path to the compressed bitstream file (.264 or .265)
+input_file: /data/encoded/scene01_pq/bitstream/output.265
+
+# Directory containing auxiliary metadata written during encoding
+# (e.g. normalisation values, LUTs saved alongside the YUV file)
+aux_dir: /data/encoded/scene01_pq/yuv
+
+# Output directory for decoded HDR frames (.exr)
+output_dir: /data/decoded/scene01_pq
+
+# HDR transfer-function method — must match the one used during encoding
+# Options: pq | hlg | hdrv | fraunhofer | gamma | gohdr | hdrjpeg | hdrmpeg | pq_ipt | rate
+method: pq
+
+# Video codec that was used for compression
+# Options: x264 | x265
+codec: x265
+
+# Luma bit depth — must match the value used during encoding
+bitdepth: 10
+
+# Chroma subsampling — must match the value used during encoding
+subsampling: "420"
+
+# Optional per-method parameters (passed through as-is to the method)
+method_params: {}

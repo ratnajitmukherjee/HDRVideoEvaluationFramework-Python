@@ -1,0 +1,59 @@
+[project]
+name = "hdr-evaluation-framework"
+version = "0.1.0"
+description = "Python port of the HDR Video Evaluation Framework (originally MATLAB, University of Warwick)"
+authors = [
+    {name = "Ratnajit Mukherjee", email = "ratnajit.mukherjee@gmail.com"}
+]
+readme = "README.md"
+license = {text = "BSD-3-Clause"}
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "opencv-python>=4.10",
+    "imageio>=2.34",
+    "imageio-ffmpeg>=0.5",
+    "openexr>=3.3",
+    "scikit-image>=0.23",
+    "matplotlib>=3.9",
+    "pandas>=2.2",
+    "joblib>=1.4",
+    "tqdm>=4.66",
+    "pyyaml>=6.0",
+    "loguru>=0.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+    "pytest-cov>=5.0",
+    "ruff>=0.4",
+    "mypy>=1.10",
+]
+
+[project.scripts]
+hdr-encode   = "hdr_framework.cli.encode_cli:main"
+hdr-decode   = "hdr_framework.cli.decode_cli:main"
+hdr-evaluate = "hdr_framework.cli.evaluate_cli:main"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+packages = [{include = "hdr_framework", from = "src"}]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,31 @@
+# hdr-evaluate configuration
+# CLI flags override any value set here.
+# Usage: hdr-evaluate --config configs/example_evaluate.yaml [--metrics psnr pu2_psnr]
+
+# Directory containing original (reference) HDR frames (.exr)
+original_dir: /data/hdr_frames/scene01
+
+# Directory containing decoded (distorted) HDR frames (.exr)
+decoded_dir: /data/decoded/scene01_pq
+
+# Output directory — CSV results and PNG plots will be written here
+output_dir: /data/results/scene01_pq
+
+# Label used in plot titles and the CSV filename
+label: scene01_pq_qp22
+
+# Metrics to compute
+# Options: psnr | log_psnr | ssim | pu2_psnr | pu2_ssim | weber_rmse | hdrvdp
+# Remove or comment out any metric you don't want to run.
+metrics:
+  - psnr
+  - log_psnr
+  - ssim
+  - pu2_psnr
+  - pu2_ssim
+  - weber_rmse
+  - hdrvdp
+
+# Number of parallel worker processes for per-frame computation.
+# -1 = use all available CPU cores.
+jobs: -1

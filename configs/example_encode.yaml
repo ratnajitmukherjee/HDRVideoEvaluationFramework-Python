@@ -1,0 +1,31 @@
+# hdr-encode configuration
+# CLI flags override any value set here.
+# Usage: hdr-encode --config configs/example_encode.yaml [--qp 28] [--method hlg]
+
+# Directory containing input HDR frames (.exr files)
+input_dir: /data/hdr_frames/scene01
+
+# Output directory (YUV intermediate + bitstream will be written here)
+output_dir: /data/encoded/scene01_pq
+
+# HDR transfer-function method
+# Options: pq | hlg | hdrv | fraunhofer | gamma | gohdr | hdrjpeg | hdrmpeg | pq_ipt | rate
+method: pq
+
+# Video codec
+# Options: x264 | x265
+codec: x265
+
+# Quantisation parameter (0 = lossless, 51 = very lossy)
+qp: 22
+
+# Luma bit depth (8 | 10 | 12)
+bitdepth: 10
+
+# Chroma subsampling (420 | 422 | 444)
+subsampling: "420"
+
+# Optional per-method parameters (passed through as-is to the method)
+method_params: {}
+#   gamma_value: 4        # for gamma method
+#   peak_luminance: 4000  # for pq / hlg
