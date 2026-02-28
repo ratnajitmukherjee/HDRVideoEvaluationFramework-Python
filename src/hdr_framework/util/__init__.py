@@ -12,13 +12,16 @@ from hdr_framework.util.exr_io import (
     source_frame_path,
     write_exr,
 )
+from hdr_framework.util.luminance import get_luminance, luminance_to_channel
 
 __all__ = [
     "clamp_image",
     "decoded_frame_path",
     "frame_path",
     "get_frame_dimensions",
+    "get_luminance",
     "list_exr_frames",
+    "luminance_to_channel",
     "read_exr",
     "read_exr_sequence",
     "remove_specials",
